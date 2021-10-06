@@ -1,0 +1,58 @@
+{{ form_start(form) }}
+    
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.nom_agence) }}
+            {{ form_widget(form.nom_agence) }}
+        </div>
+    </div>
+
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.description_agence) }}
+            {{ form_widget(form.description_agence) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.image_agence) }}
+            {{ form_widget(form.image_agence) }}
+        </div>
+    </div>
+
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.ville_agence) }}
+            {{ form_widget(form.ville_agence) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.quartier_agence) }}
+            {{ form_widget(form.quartier_agence) }}
+        </div>
+    </div>
+
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.BP_agence) }}
+            {{ form_widget(form.BP_agence) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.telephone1_agence) }}
+            {{ form_widget(form.telephone1_agence) }}
+        </div>
+    </div>
+
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.telephone2_agence) }}
+            {{ form_widget(form.telephone2_agence) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.adresse_mail_agence) }}
+            {{ form_widget(form.adresse_mail_agence) }}
+        </div>
+    </div>
+    
+
+  
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

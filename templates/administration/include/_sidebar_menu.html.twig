@@ -1,0 +1,96 @@
+<li class="sidebar-header">
+    Administration
+</li>
+<li class="sidebar-item active">
+    <a href="{{ path('admin') }}" class="sidebar-link">
+        <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Tableau de bord</span>
+    </a>
+</li>
+
+{% for role in app.user.roles %}
+                         
+{% if role == 'ROLE_ADMIN' %}
+<li class="sidebar-item">
+    <a href="{{ path('gestionUser') }}" class="sidebar-link" >
+        <i class="align-middle" data-feather="user"></i> <span class="align-middle">Utilisateurs</span>
+    </a>
+</li>
+{% endif %}
+ {% endfor %}
+ 
+
+<li class="sidebar-header">
+    Gestion des reservations
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('reservation_index') }}" class="sidebar-link" href="pages-profile.html">
+        <i class="align-middle" data-feather="check-square"></i> <span class="align-middle">Liste des reservations</span>
+    </a>
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('reservation_new') }}" class="sidebar-link" href="pages-profile.html">
+        <i class="align-middle" data-feather="user"></i> <span class="align-middle">Nouvelle reservation</span>
+    </a>
+</li>
+
+
+<li class="sidebar-header">
+    Gestion des agences
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('agence_index') }}" class="sidebar-link" href="ui-buttons.html">
+        <i class="align-middle" data-feather="square"></i> <span class="align-middle">Liste des agences</span>
+    </a>
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('agence_new') }}" class="sidebar-link" href="ui-forms.html">
+        <i class="align-middle" data-feather="check-square"></i> <span class="align-middle">Ajouter une agence</span>
+    </a>
+</li>
+
+
+<li class="sidebar-header">
+    Gestion des espaces
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('espace_index') }}" class="sidebar-link" href="charts-chartjs.html">
+        <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Liste des espaces</span>
+    </a>
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('espace_new') }}" class="sidebar-link" href="maps-google.html">
+        <i class="align-middle" data-feather="map"></i> <span class="align-middle">Ajouter un espace</span>
+    </a>
+</li>
+
+<li class="sidebar-header">
+    Gestion des Abonnes
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('admin') }}" class="sidebar-link" href="charts-chartjs.html">
+        <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Liste des abonnes</span>
+    </a>
+</li>
+
+<li class="sidebar-header">
+    Gestion des formules
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('formule_index') }}" class="sidebar-link" href="charts-chartjs.html">
+        <i class="align-middle" data-feather="bar-chart-2"></i> <span class="align-middle">Liste des formules</span>
+    </a>
+</li>
+
+<li class="sidebar-item">
+    <a href="{{ path('formule_new') }}" class="sidebar-link" href="maps-google.html">
+        <i class="align-middle" data-feather="map"></i> <span class="align-middle">Ajouter une formule</span>
+    </a>
+</li>

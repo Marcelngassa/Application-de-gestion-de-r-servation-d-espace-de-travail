@@ -1,0 +1,26 @@
+{{ form_start(form) }}
+
+   <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.etiquette_espace) }}
+            {{ form_widget(form.etiquette_espace) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.type_espace) }}
+            {{ form_widget(form.type_espace) }}
+        </div>
+    </div>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.dimension_espace) }}
+            {{ form_widget(form.dimension_espace) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.image_espace) }}
+            {{ form_widget(form.image_espace) }}
+        </div>
+    </div>
+    
+    {{ form_widget(form) }}
+    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat:300,400,700');
+@import url("footer.css");
+@import url("decouverte.css");
+@import url("cover.css");
+@import url("module.css");
+@import url("inscription.css");
+/***** --Police front Montserrat-- *****/
+
+@import url("../fonts/webfonts/Montserrat.css");
+
+/*
+ * Base structure
+ */
+ 
+body,
+html {
+    color: #fff;
+    font-family: 'Montserrat regular';
+    text-rendering: optimizeLegibility !important;
+    -webkit-text-stroke-width: 0px;
+    -webkit-font-weight: 300;
+    height: 100%;
+}
+
+@media only screen and (min-width: 768px) {
+    
+}
+
+
+body {
+    color: #fff;
+    font-size: 18px;
+    font-style: normal;
+}
+
+h1 {
+    font-family: 'Montserrat Thin';
+    text-transform: uppercase;
+    font-size: 54px;
+    font-weight: bold;
+    font-style: normal;
+}
+
+h2 {
+    font-family: 'Montserrat Thin';
+    font-weight: bold;
+}
+
+/*
+Modification 
+classe boostrap 4
+*/
+
+.btn-default {
+    color: #ffffff;
+    /*font-family: 'Montserrat', sans-serif;*/
+    background-color: rgba(11, 148, 68, 0.42);
+    border: 2px solid #ffffff;
+    margin: 0 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    transition: all 0.5s;
+    border-radius: 8px;
+}
+
+.btn-default:hover,
+.btn-default:focus,
+.btn-default.focus,
+.btn-default:active,
+.btn-default.active {
+    background-color: rgba(11, 148, 68, 0.42);
+    color: #ffffff;
+    border-color: rgba(11, 148, 68, 0.42);
+}
+
+/* Position du menu profil deroulant dans la barre de 
+ pour un affichage miniature
+#profildopdownmenu > .dropdown-menu-left {
+    left: auto;
+    right: 0;
+}*/
+
+#wrapper {
+	background-color: #fff;
+	border: 1px solid #ccc;
+	border-radius: 100px;
+	width: 800px;
+	height: 127px;
+	padding: 10px;
+	margin: -75px 0 0 -410px;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+}
+.caroufredsel_wrapper {
+	border-radius: 90px;
+}
+#carousel img {
+	width: 201px;
+	height: 127px;
+	margin: 0 5px;
+	float: left;
+}
+#prev, #next {
+	background: transparent url( img/carousel_control.png ) no-repeat 0 0;
+	text-indent: -999px;
+	display: block;
+	overflow: hidden;
+	width: 15px;
+	height: 21px;
+	position: absolute;
+	top: 65px;
+}
+#prev {
+	background-position: 0 0;
+	left: 30px;
+}
+#prev:hover {
+	left: 29px;
+}			
+#next {
+	background-position: -18px 0;
+	right: 30px;
+}
+#next:hover {
+	right: 29px;
+}				
+#pager {
+	text-align: center;
+	margin: 0 auto;
+	padding-top: 20px;
+}
+#pager a {
+	background: transparent url(img/carousel_control.png) no-repeat -2px -32px;
+	text-decoration: none;
+	text-indent: -999px;
+	display: inline-block;
+	overflow: hidden;
+	width: 8px;
+	height: 8px;
+	margin: 0 5px 0 0;
+}
+#pager a.selected {
+	background: transparent url(img/carousel_control.png) no-repeat -12px -32px;
+	text-decoration: underline;				
+}
+
+.card-cascade{
+	height: 100vh;
+}
+
+#scrollcontent{
+	height: calc(100% - 172px);
+	overflow: auto;
+}
+#aside-scroll-content{
+	height: 100vh;
+}
+
+.bloc-recherche-aside-result{
+	height: calc(100% - 90px);
+	overflow: auto;
+}
+
+
+#scrollcontent::-webkit-scrollbar-track {
+	border:1px gray solid;
+	border-radius:10px;
+	-webkit-box-shadow:0 0 6px gray inset;
+} 
+
+.card-view-estand {
+	padding-top: 30px;
+	padding-bottom: 30px;
+	/*background-color: rgba(0, 0, 0, 0.3);
+	opacity: 0.6;
+	opacity: 2.1; couleur arriere-plan estand*/ 
+	
+}
+
+.estand-card-view{
+	/*background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)55%), no-repeat center;*/
+	background-image: url(../img/bblink/arriere.png); 
+	/*background-repeat: no-repeat;
+	background-size: cover;*/
+}
+
+.enterprises_results h5 {
+	line-height: 1 !important; 
+    font-size: 1rem !important;
+}
+
+.enterprises_results p {
+	line-height: 1.2 !important;
+    margin-bottom: .2rem !important;
+}
+
+.border-left{
+	height: 100%;
+}
+
+#border-enterprises_results{
+	border-left: 3px solid #007bff !important;
+}
+
+#border-enterprises_results:hover, #border-enterprises_results:active{
+	background-color: blanchedalmond;
+}
+
+.BB-Market-search-content{
+	/* margin-top: 20px; 
+	margin-left: 50px;
+	margin-right: 50px; */
+}
+
+.market-filter-search{
+	padding: 5px;
+}
+
+.navbar.navbar-dark .navbar-nav .nav-item .nav-link{
+	color: #000 !important;
+}

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body_visiteur %}
+
+    <table class="table table-striped table-hover">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ agence.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom_agence</th>
+                <td>{{ agence.nomAgence }}</td>
+            </tr>
+            <tr>
+                <th>Ville_agence</th>
+                <td>{{ agence.villeAgence }}</td>
+            </tr>
+            <tr>
+                <th>Description_agence</th>
+                <td>{{ agence.descriptionAgence }}</td>
+            </tr>
+            <tr>
+                <th>Image_agence</th>
+                <td>{{ agence.imageAgence }}</td>
+            </tr>
+            
+        </tbody>
+    </table>
+    <div class="card mb-3" style="max-width:540px;">
+        <div class="row g-0">
+                {% for espace in espaces %}
+                    <div class="col-md-4">
+                        <img src="https://p.bookcdn.com/data/Photos/r1366x463/10040/1004037/1004037405/The-Plaza-photos-Exterior-The-Plaza.JPEG"class="img-fluid rounded-start" alt="Unsplash">
+                    </div> 
+                    <div class="col-md-8"> 
+                        <div class="card-body">  
+                            <h5 class="card-title">Espaces_agence</h5>
+                            <p class="card-text"><small class="text-muted">{{ espace.Etiquetteespace}}</small></p>
+                            <p class="card-text">{{ espace.Dimensionespace}}</p>
+                            <p class="card-text">{{ espace.Typeespace}}</p>
+                            <p class="card-text">{{ espace.Imageespace}}</p>
+                            <p class="card-text">{{ espace.Statutespace}}</p>
+                            <p class="card-text"><small class="text-muted">{{ espace.Descriptionespace}}</small></p>
+                            <a href="#" class="card-link">Espaces_agence</a></br>
+                        </div>    
+                    </div>
+               {% else %}
+                        <div class="alert alert-warning" role="alert">
+                            no records found
+                        </div>
+               {% endfor %} 
+        </div> 
+    </div>  
+{% endblock %}
+
+
+
+

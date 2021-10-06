@@ -1,0 +1,96 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Brain-Booster Reservation{% endblock %}
+
+{% block body_visiteur %}
+
+{% include 'frontend/accueil/navbar.html.twig' %}
+{% include 'frontend/accueil/breadcrumb.html.twig' %}
+
+<section class="section blog-single">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-12 col-12">
+                <div class="single-inner">
+                    <div class="post-details">
+                        <img src="{{ asset('uploads/')}}{{ agence.imageAgence }}" alt="{{ agence.nomAgence }}">
+                        <table class="table table-striped table-hover mb-4 mt-4">
+                            <tbody>
+                                <tr>
+                                    <th>Agence</th>
+                                    <td>{{ agence.nomAgence }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Ville de </th>
+                                    <td>{{ agence.villeAgence }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Description</th>
+                                    <td>{{ agence.descriptionAgence }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>Les espaces de l'agence</h3>
+                        {% for espace in espaces %}
+                            <div class="card widget pr-2 mb-2 mt-2" style="    box-shadow: 0 0 20px rgb(0 0 0 / 11%);
+                            border-top: 3px solid #7e57ff;"> 
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <img src="{{ asset('uploads/')}}{{ espace.Imageespace}}" alt="{{ espace.Imageespace}}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h6 class="mb-2 mt-3">{{ espace.Etiquetteespace |capitalize}}</h6>
+                                        <ul class="meta-info mb-2 mt-2">
+                                        <li>
+                                        <a href="javascript:void(0)">{{ espace.Typeespace}}</a>
+                                        </li>
+                                        <li>
+                                        <a href="javascript:void(0)">{{ espace.Dimensionespace}}</a>
+                                        </li>
+                                        <li class="tags">
+                                            <a href="{{ path('reserver', {'id': espace.id}) }}" class="btn">Reserver</a>
+                                        </li>
+                                    </ul>
+                                    <p class="mb-2 mt-2" style="font-size: 12px; line-height: 18px;"> {{ espace.Descriptionespace}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning" role="alert">
+                                no records found
+                            </div>
+                        {% endfor %} 
+                        </div> 
+                    </div>
+                </div>
+            {% if app.user %}
+            <aside class="col-lg-4 col-md-12 col-12">
+                <div class="sidebar">
+                
+                    <div class="widget categories-widget">
+                        <h5 class="widget-title">Mon compte</h5>
+                        <ul class="custom">
+                            <li>
+                            <a href="/user">Mon profil</a>
+                            </li>
+                            <li>
+                            <a href="#">Mes activites</a>
+                            </li>
+                            <li>
+                            <a href="/editAbonne">Modifier mon profil</a>
+                            </li>
+                            <li>
+                            <a href="/editPasswordAbonne">Modifier mon mot de passe</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+    
+            </aside>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% include 'frontend/accueil/footer.html.twig' %}
+
+{% endblock %}

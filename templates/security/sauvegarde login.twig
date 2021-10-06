@@ -1,0 +1,115 @@
+<form class="card login-form inner-content" method="post">
+
+    {% for message in app.flashes('message') %}
+         <div>
+           <div class="alert alert-success d-flex align-items-center" role="alert"> {{message}}</div>
+         </div>
+    {% endfor %}
+    {% if error %}
+        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+
+    {% if app.user %}
+        <div class="mb-3">
+            You are logged in as {{ app.user.username }}, <a href="{{ path('app_logout') }}">Logout</a>
+        </div>
+    {% endif %}
+
+     <div class="mb-3">
+            <a href="/">Home</a>
+        </div>
+
+    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
+    <label for="inputEmail">Email</label>
+    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+    <label for="inputPassword">Password</label>
+    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+
+    <input type="hidden" name="_csrf_token"value="{{ csrf_token('authenticate') }}">
+
+    {#
+        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+        See https://symfony.com/doc/current/security/remember_me.html
+
+        <div class="checkbox mb-3">
+            <label>
+                <input type="checkbox" name="_remember_me"> Remember me
+            </label>
+        </div>
+    #}
+
+    <button class="btn btn-lg btn-primary" type="submit">
+        Sign in
+    </button>
+     <a class="btn btn-primary" href="/register" role="button">Creer un compte</a>
+</form>
+<a href="{{ path('app_forgotten_password') }}">Mot de passe oublie?</a>
+
+
+
+
+
+
+------------------------------------------------
+
+
+{% extends 'layout.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body_admin %}
+    <div class="account-login section">
+	<div class="container">
+	<div class="row">
+	<div class="col-lg-6 offset-lg-3 col-md-10 offset-md-1 col-12">
+	<form class="card login-form inner-content" method="post">
+	<div class="card-body">
+	<div class="title">
+    <a href="/"><i class="lni lni-reply"></i></a>
+	<h3>Se connecter</h3>
+	<p>Connectez-vous en saisissant vos identifiants</p>
+	</div>
+	<div class="input-head">
+	<div class="form-group input-group">
+	<label><i class="lni lni-envelope"></i></label>
+	<input class="form-control" type="email" id="reg-email" placeholder="E-mail" required>
+	</div>
+	<div class="form-group input-group">
+	<label><i class="lni lni-lock-alt"></i></label>
+	<input class="form-control" type="password" id="reg-pass" placeholder="Mot de passe" required>
+	</div>
+	</div>
+	<div class="d-flex flex-wrap justify-content-between bottom-content">
+	 <div class="form-check">
+	<input type="checkbox" class="form-check-input width-auto" id="exampleCheck1">
+	<label class="form-check-label">Remember me</label>
+	</div>
+	<a class="lost-pass" href="reset-password.html">Mot de passe oublié ?</a>
+	</div>
+	<div class="button">
+	<button class="btn" type="submit">Connexion</button>
+	</div>
+	<div class="or"><span>Ou</span></div>
+	<h4 class="create-account"><a href="signup.html">Créer un compte ici</a>
+	</h4>
+	</div>
+	</form>
+	</div>
+	</div>
+	</div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+<input class="form-control" type="email" id="inputEmail" placeholder="E-mail" required>

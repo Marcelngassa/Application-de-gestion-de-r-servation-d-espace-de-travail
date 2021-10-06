@@ -1,0 +1,160 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\User;
+use App\Form\AjoutUserFormType;
+use App\Form\EditProfileType;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use App\Repository\UserRepository;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
+use Symfony\Component\Security\Guard\GuardAuthenticatorHandler;
+use App\Security\UserAuthenticator;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\File\File;
+
+
+class AdminController extends AbstractController
+{
+    /**
+     * @Route("/admin", name="admin")
+     */
+    public function index(): Response
+    {
+        return $this->render('admin/index.html.twig', [
+            'controller_name' => 'AdminController',
+            'users' => $userRepo->findAll(),
+        ]);
+    }
+
+    /**
+     * @Route("/admin/gestionUser", name="gestionUser")
+     */
+    public function gestionUser(UserRepository $userRepo): Response
+    {
+        return $this->render('admin/gererUser.html.twig', [
+            'users' => $userRepo->findAll(),
+        ]);
+    }
+
+    /**
+     * @Route("/admin/ajoutUser", name="ajoutUser")
+     */
+    public function ajoutUser(Request $request, UserPasswordEncoderInterface $passwordEncoder, GuardAuthenticatorHandler $guardHandler, UserAuthenticator $authenticator): Response
+    {
+        $user = new User();
+        $user->setRoles( ['ROLE_USER'] );
+        $user->setActive(1);
+        $form = $this->createForm(AjoutUserFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            /** @var Symfony\Component\HttpFoundation\File\UploadedFile $file */
+
+            $file = $form->get('image');   
+            $fileName = $this->generateUniqueFileName().'.'.$file->guessExtension();
+            // moves the file to the directory where brochures are stored
+            $file->move(
+                $this->getParameter('images_directory'),
+                $fileName
+            );
+            $user->setImage($fileName);
+            $user->setPassword(
+                $passwordEncoder->encodePassword(
+                    $user,
+                    $form->get('plainPassword')->getData()
+                )
+            );
+            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('gestionUser');
+        }
+
+        return $this->render('admin/ajoutUser.html.twig', [
+            'registrationForm' => $form->createView(),
+        ]);
+    }
+
+
+     /**
+     * @Route("/delete_user/{id}", name="delete_user")
+     */
+    public function deleteUser($id)
+    {
+      $em = $this->getDoctrine()->getManager();
+      $usrRepo = $em->getRepository(User::class);
+
+      $user = $usrRepo->find($id);
+      $em->remove($user);
+      $em->flush();
+      $this->addFlash('message', 'Compte supprime avec success');
+
+      return $this->redirectToRoute('gestionUser');
+
+    }
+
+    /**
+     * @Route("/admin/activer/{id}", name="activer")
+     */
+    public function activer(User $user)
+    {
+        $user->setActive(($user->getActive())?false:true);
+
+        $em = $this->getDoctrine()->getManager();
+        $em->persist($user);
+        $em->flush();
+
+        return new Response("true");
+    }
+
+
+    /**
+     * @Route("/editUser/{id}", name="editUser")
+     */
+    public function editUser(User $user, Request $request, UserRepository $userRepo): Response
+    {
+        $form = $this->createForm(EditProfileType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            /** @var Symfony\Component\HttpFoundation\File\UploadedFile $file */
+            $file = $user->getImage();
+            $fileName = $this->generateUniqueFileName().'.'.$file->guessExtension();
+             // moves the file to the directory where brochures are stored
+            $file->move(
+                 $this->getParameter('images_directory'),
+                 $fileName
+            );
+            $user->setImage($fileName);
+            $em = $this->getDoctrine()->getManager();
+            $em->persist($user);
+            $em->flush();
+            $this->addFlash('message', 'Profil du user mis a jour avec success');
+
+            return $this->redirectToRoute('gestionUser');
+        }
+
+        return $this->render('edit/edit_User.html.twig', [
+            'form' => $form->createView(),
+            'users' => $userRepo->findAll(),
+        ]);
+    }
+
+    /**
+        * @return string
+        */
+    private function generateUniqueFileName()
+    {
+        // md5() reduces the similarity of the file names generated by
+        // uniqid(), which is based on timestamps
+        return md5(uniqid());
+    }
+}

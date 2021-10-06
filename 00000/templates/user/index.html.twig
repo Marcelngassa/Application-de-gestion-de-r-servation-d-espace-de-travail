@@ -1,0 +1,82 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Brain-Booster Reservation{% endblock %}
+
+{% block body_visiteur %}
+
+{% include 'frontend/accueil/navbar.html.twig' %}
+{% include 'frontend/accueil/breadcrumb.html.twig' %}
+<section class="section blog-single">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-12 col-12">
+                <div class="single-inner">
+                    <div class="post-details">
+                        <h3>Informations sur {{ app.user.nom }} {{ app.user.prenom }}</h3>
+                        <table class="table table-striped table-borderless">
+                            <thead>
+                            <tr>
+                                <th scope="col">NOM</th>
+                                <th scope="col">PRENOM</th>
+                                <th scope="col">EMAIL</th>
+                                <th scope="col">ROLE</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>{{ app.user.nom }}</td>
+                                <td>{{ app.user.prenom }}</td>
+                                <td>{{ app.user.email }}</td>
+                                <td>
+                                    {% for role in app.user.roles %}
+                                        {# the contents of this variable are displayed on the web page #}
+                                        {% if role == 'ROLE_ADMIN' %}
+                                            Administrateur
+                                        {% elseif role == 'ROLE_USER' %}
+                                            Utilisateur
+                                        {% elseif role == 'ROLE_ABONNE' %}
+                                            Abonne
+                                        {% endif %}
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <aside class="col-lg-4 col-md-12 col-12">
+                <div class="sidebar">
+                {% for user in users %}
+
+              {% for role in user.roles %}
+
+                  {% if role == '' %}
+                    <div class="widget categories-widget">
+                        <h5 class="widget-title">Mon compte</h5>
+                        <ul class="custom">
+                            <li>
+                            <a href="/user">Mon profil</a>
+                            </li>
+                            <li>
+                            <a href="#">Mes activites</a>
+                            </li>
+                            <li>
+                            <a href="/editUser/{{user.id}}">Modifier mon profil</a>
+                            </li>
+                            <li>
+                            <a href="/delete_user/{{user.id}}">Modifier mon mot de passe</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+              {% endfor %}
+            </aside>
+        </div>
+    </div>
+</section>
+{% include 'frontend/accueil/footer.html.twig' %}
+
+{% endblock %}

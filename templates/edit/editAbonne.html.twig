@@ -1,0 +1,45 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Brain-Booster Reservation{% endblock %}
+
+{% block body_visiteur %}
+
+{% include 'frontend/accueil/navbar.html.twig' %}
+{% include 'frontend/accueil/breadcrumb.html.twig' %}
+<section class="section blog-single">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-12 col-12">
+                <div class="single-inner">
+                    <div class="post-details">
+                        <h3>Modifier votre profil</h3>
+                        {{ form(form)}}
+                    </div>
+                </div>
+            </div>
+            <aside class="col-lg-4 col-md-12 col-12">
+                <div class="sidebar">
+                    <div class="widget categories-widget">
+                        <h5 class="widget-title">Mon compte</h5>
+                        <ul class="custom">
+                            <li>
+                            <a href="/user">Mon profil</a>
+                            </li>
+                            <li>
+                            <a href="#">Mes activites</a>
+                            </li>
+                            <li>
+                            <a href="/editAbonne">Modifier mon profil</a>
+                            </li>
+                            <li>
+                            <a href="/editPasswordAbonne">Modifier mon mot de passe</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% include 'frontend/accueil/footer.html.twig' %}
+{% endblock %}

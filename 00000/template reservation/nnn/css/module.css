@@ -1,0 +1,84 @@
+/*
+ * Header
+ */
+
+.Module_bg {
+    /*background: linear-gradient(to right, rgba(45, 122, 106,1)25%, rgba(35, 123, 8, 0)40%), url(../img/background/module-bg.jpg) no-repeat center;
+    background-size: cover;*/
+    color: #cfcfcf;
+    position: relative;
+    height: 100%;
+    text-align: center;
+}
+.Module_bg-2 {
+    /*background: linear-gradient(to top right, rgba(140, 198, 36, 0.78), rgba(35, 123, 8, 0)35%), no-repeat center;
+    background-size: cover;*/
+    color: #cfcfcf;
+    position: relative;
+    height: 100%;
+    text-align: center;
+}
+
+/*.counter {    
+    height: 12em;
+}
+.counter p {    
+    font-size:14px
+}*/
+
+#market{
+    /*background: linear-gradient(to bottom right, rgba(45, 122, 106, 0.78)70%, rgba(140, 198, 36, 0.78)85%);  
+    background-image: url(../../BBLink Dev/ressources/Losanges.png); 
+    background-size: cover;  
+    height: 300px;*/
+}
+#opportunity{
+    /*background: linear-gradient(to bottom left, rgba(45, 122, 106, 0.78)70%, rgba(140, 198, 36, 0.78)85%);
+    height: 300px; */
+}
+#learning{
+    /*background: linear-gradient(to top right, rgba(45, 122, 106, 0.78)70%, rgba(140, 198, 36, 0.78)85%); 
+    height: 300px; */
+}
+#funding{
+    /*background: linear-gradient(to top left, rgba(45, 122, 106, 0.78)70%, rgba(140, 198, 36, 0.78)85%); 
+    height: 300px; */
+}
+
+.count-title {
+    font-size: 40px;
+    font-weight: normal;
+    margin-top: 10px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.count-text {
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 10px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.fa-2x {
+    margin: 0 auto;
+    float: none;
+    display: table;
+    color: #4ad1e5;
+}
+
+#myvideo {
+    position: absolute;
+    z-index: 0;
+    width: 100%;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(255, 255, 255,1)25%, rgba(255, 255, 255, 0)40%)
+}
+
+.Module_bg {
+    z-index: 1;
+}

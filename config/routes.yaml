@@ -1,3 +1,30 @@
 #index:
 #    path: /
 #    controller: App\Controller\DefaultController::index
+
+home:
+    path: /
+    controller: App\Controller\HomeController::index
+
+app_login:
+    path: /login
+    controller: App\Controller\SecurityController::login
+
+app_logout:
+    path: /logout
+    controller: App\Controller\SecurityController::logout
+
+app_forgotten_password:
+    path: /forgot-password
+    controller: App\Controller\SecurityController::oubliPass
+    methods: GET|POST
+
+app_retrieve_credentials:
+    path: /forgot-password/{id}/{token}
+    controller: App\Controller\SecurityController::retriveCredentialsFromTheURL
+    methods: GET
+
+app_reset_password:
+    path: /reset_pass
+    controller: App\Controller\SecurityController::resetPassword
+    methods: GET|POST

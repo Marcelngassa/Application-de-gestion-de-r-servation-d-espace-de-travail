@@ -1,0 +1,19 @@
+@font-face {
+    font-family: "Montserrat";
+    src: url("/fonts/Montserrat-Regular.woff") format("woff");
+   }
+
+body {
+    background-color: #f5f5f5;
+    font-family: "Montserrat";
+}
+
+/*.navbar {
+    height: 60px;
+    background-color: white !important;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 20%);
+}*/
+
+.mv-to-top {
+	margin-bottom: 20px;
+}

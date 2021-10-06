@@ -1,0 +1,47 @@
+<section id="espace" class="testimonials style2 section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="section-title">
+          <h3 class="wow zoomIn" data-wow-delay=".2s">Reserver vos Espaces selon vos choix</h3>
+          <h2 class="wow fadeInUp" data-wow-delay=".4s">Nos Espaces</h2>
+          <p class="wow fadeInUp" data-wow-delay=".6s">​Un espace de travail professionnel
+            c’est possible à partir de 1.000 F chez Brain-Booster​</p>
+        </div>
+      </div>
+    </div>
+    <div class="row testimonial-slider">
+      {% for espace in espaces %}
+        <div class="col-lg-4 col-md-6 col-12 wow fadeInUp" data-wow-delay=".4s">
+
+          <div class="single-blog-grid">
+            <div class="blog-img">
+              <a href="{{ path('home_details_espace', {'id': espace.id}) }}">
+                <img src="{{ asset('uploads/')}}{{ espace.imageEspace }}" alt="#">
+              </a>
+            </div>
+            <div class="blog-content">
+              <div class="meta-info">
+                <a class="date" href="javascript:void(0)"><i class="lni lni-tag"></i> {{ espace.typeEspace |capitalize }}
+                </a>
+                <a class="author" href="javascript:void(0)"><i class="lni lni-frame-expand"></i> {{ espace.dimensionEspace }}m <sup>2</sup>
+                </a>
+              </div>
+              <h4>
+                <a href="{{ path('home_details_espace', {'id': espace.id}) }}">{{ espace.etiquetteEspace |capitalize }}</a>
+              </h4>
+              <p>{{ espace.descriptionEspace |u.truncate(80, '...', false) }}</p>
+              <div class="tags mb-2 mt-2">
+                <a href="{{ path('reserver', {'id': espace.id}) }}" class="btn">Reserver</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% else %} 
+        <div class="alert alert-warning" role="alert">
+          no records found
+        </div>
+      {% endfor %}  
+    </div>
+  </div>
+</section>
