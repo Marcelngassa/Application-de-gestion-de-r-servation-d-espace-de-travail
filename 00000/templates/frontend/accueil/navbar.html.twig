@@ -1,0 +1,59 @@
+<header class="header navbar-area">
+    <div class="container">
+    <div class="row align-items-center">
+    <div class="col-lg-12">
+    <div class="nav-inner">
+  
+    <nav class="navbar navbar-expand-lg">
+    
+    <button class="navbar-toggler mobile-menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="toggler-icon"></span>
+    <span class="toggler-icon"></span>
+    <span class="toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+    <ul id="nav" class="navbar-nav ms-auto">
+    <li class="nav-item">
+    <a href="index.html" class="active" aria-label="Toggle navigation">Accueil</a>
+    </li>
+    <li class="nav-item">
+    <a href="about-us.html" aria-label="Toggle navigation">Nos Espaces</a>
+    </li>
+    <li class="nav-item">
+      <a href="about-us.html" aria-label="Toggle navigation">Nos Formules</a>
+    </li>
+    <li class="nav-item">
+    <a href="contact.html" aria-label="Toggle navigation">Contact</a>
+    </li>
+    {% if app.user %}
+      {% for role in app.user.roles %}
+                         
+        {% if (role == 'ROLE_ADMIN') %}
+          <li class="nav-item">
+            <a href="\admin" aria-label="Toggle navigation">Tableau de bord</a>
+          </li>
+        {% endif %}
+    {% endfor %}
+  {% endif %}
+    </ul>
+    </div> 
+    {% if app.user %}
+						<div class="button">
+              <a href="{{ path('app_logout') }}" class="btn">Deconnexion</a>
+            </div>
+        {% else %}
+          <div class="offset-md-6">
+            <div class="button">
+              <a href="{{ path('app_login') }}" class="btn">Connexion</a>
+            </div>
+          </div>
+						
+            
+    {% endif %}
+    </nav>
+  
+    </div>
+    </div>
+    </div> 
+    </div> 
+  </header>

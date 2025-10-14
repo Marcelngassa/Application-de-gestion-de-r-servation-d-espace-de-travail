@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body_visiteur %}
+
+    <table class="table table-striped table-hover">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ espace.id }}</td>
+            </tr>
+            <tr>
+                <th>Etiquette_espace</th>
+                <td>{{ espace.etiquetteEspace }}</td>
+            </tr>
+            <tr>
+                <th>Dimension_espace</th>
+                <td>{{ espace.dimensionEspace }}</td>
+            </tr>
+            <tr>
+                <th>Type_espace</th>
+                <td>{{ espace.typeEspace }}</td>
+            </tr>
+            <tr>
+                <th>Image_espace</th>
+                <td>{{ espace.imageEspace }}</td>
+            </tr>
+            <tr>
+                <th>Statut_espace</th>
+                <td>{{ espace.statutEspace ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Description_espace</th>
+                <td>{{ espace.descriptionEspace }}</td>
+            </tr>
+            <tr>
+                <th>Agence_espace</th>
+                <td>{{ espace.agence.nomAgence}}</td>
+            </tr>
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,18 @@
+
+{% extends 'administration/layout.html.twig' %}
+
+{% block title %}Edit User{% endblock %}
+
+{% block content_body %}
+
+    <style>
+        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    </style>
+
+    <div class="example-wrapper">
+    
+     <h1><b>Modifier le profil de l'utilisateur </b></h1>   
+        {{ form(form)}}
+    </div>
+{% endblock %}

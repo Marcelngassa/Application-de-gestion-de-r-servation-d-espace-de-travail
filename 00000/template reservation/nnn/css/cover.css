@@ -1,0 +1,75 @@
+/*
+ * Header
+ */
+
+.Welcome_bg {
+    background: url(../img/background/welcome-bg.jpg) no-repeat center;
+    background-size: cover;
+    color: #cfcfcf;
+    position: relative;
+    height: 100%;
+    text-align: center;
+}
+
+.masthead {
+    margin-bottom: 2rem;
+}
+
+.cuve1 {
+    position: relative;
+    top: 0px;
+    left: 0px;
+    /*border: yellow solid;*/
+}
+
+.logo_bblink{
+    position: absolute;
+    top: 10px;
+    left: 40px;
+    width: 15vw;
+}
+
+.cuve_bblink{
+    width: 65%;
+}
+
+/*
+ * Cover
+ */
+
+.cover {
+    padding: 0 1.5rem;
+}
+
+.intro-text a {
+    width: 150px;
+    margin-top: 20px;
+}
+
+/*
+ * Footer
+ */
+
+.mastfoot {
+    color: rgba(255, 255, 255, .5);
+}
+
+.cuve_bb {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    transform: rotate(180deg);
+    width: 60%;
+    z-index: -1;
+}
+
+.logo_bb{
+    position: absolute;
+    bottom: 0px;
+    right: 30px;
+    width: 15%;
+}
+
+.modal-header{
+    background-color: #28a745;
+}

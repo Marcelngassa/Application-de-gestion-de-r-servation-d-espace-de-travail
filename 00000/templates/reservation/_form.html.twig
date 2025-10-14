@@ -1,0 +1,26 @@
+{{ form_start(form) }}
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.dateDebut_reservation) }}
+            {{ form_widget(form.dateDebut_reservation) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.datefin_reservation) }}
+            {{ form_widget(form.datefin_reservation) }}
+        </div>
+    </div>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.heureDebut_reservation) }}
+            {{ form_widget(form.heureDebut_reservation) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.heureFin_reservation) }}
+            {{ form_widget(form.heureFin_reservation) }}
+        </div>
+         
+    </div>
+
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

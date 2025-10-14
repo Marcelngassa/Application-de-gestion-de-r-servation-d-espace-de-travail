@@ -1,0 +1,3 @@
+<h1>Activation de votre compte</p>
+<p>Une demande de reinitialisation du mot de passe a ete demandee, veuillez cliquer sur le lien ci-dessous pour l'activer</p>
+<p><a href="{{ absolute_url(path('activation', {'id': user.id, 'token': user.ResetToken})) }}">reinitialiser mon mot de passe</a></p>

@@ -1,0 +1,34 @@
+<section id="agence" class="portfolio-section section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="section-title">
+          <h3 class="wow zoomIn" data-wow-delay=".2s">Where we are</h3>
+          <h2 class="wow fadeInUp" data-wow-delay=".4s">Nos Agences</h2>
+          <p class="wow fadeInUp" data-wow-delay=".6s">Un environnement de travail collaboratif, fonctionnel et stimulant, pensé pour vous aider à grandir….</p>
+        </div>
+      </div>
+    </div>
+    <div class="row grid mt-0">
+      {% for agence in agences %}
+        <div class="col-lg-6 col-md-6 grid-item branding marketing">
+          <div class="portfolio-item-wrapper">
+            <div class="portfolio-img">
+              <img src="{{ asset('uploads/')}}{{ agence.imageAgence }}" alt="{{ agence.nomAgence }}">
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-content">
+                <span>{{ agence.telephone1Agence }}</span>
+                <h4><a href="{{ path('home_details_agence', {'id': agence.id}) }}">{{ agence.nomAgence }}</a></h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="alert alert-warning" role="alert">
+            no records found
+        </div>
+      {% endfor %}  
+    </div>
+  </div>
+</section>

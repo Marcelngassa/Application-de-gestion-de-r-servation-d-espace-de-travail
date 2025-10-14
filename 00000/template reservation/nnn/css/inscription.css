@@ -1,0 +1,13 @@
+.form-choix i.fa {
+    font-size: 38px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.form-choix p {
+    font-size: 12px;
+}
+
+.form-choix i.fa:hover {
+    color: #0b9444;
+}

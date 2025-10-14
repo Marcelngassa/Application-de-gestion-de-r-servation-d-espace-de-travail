@@ -1,0 +1,38 @@
+
+{% extends 'administration/layout.html.twig' %}
+
+{% block title %}Modifier password user{% endblock %}
+
+{% block content_title %} Modifier password user{% endblock %}
+
+{% block content_body %}
+
+    <style>
+        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    </style>
+
+    <div class="example-wrapper">
+
+      {% for error in app.flashes('error') %}
+         <div>
+           <div class="alert alert-danger d-flex align-items-center" role="alert"> {{error}}</div>
+         </div>
+       {% endfor %}
+        <h1><b>Modifier votre mot de passe </b></h1>
+        
+       <form method="post">
+         <div class="mb-3">
+           <label for="pass" class="form-label">Mot de passe</label>
+           <input type="password" class="form-control" name ="pass" id="pass">
+         </div>
+
+         <div class="mb-3">
+           <label for="pass2" class="form-label">Confirmer le mot de passe</label>
+           <input type="password" class="form-control"  name ="pass2" id="pass2">
+         </div>
+
+         <button type="submit" class="btn btn-primary">Valider</button>
+       </form>
+    </div>
+{% endblock %}

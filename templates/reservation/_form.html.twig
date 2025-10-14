@@ -1,0 +1,70 @@
+{{ form_start(form) }}
+<fieldset>
+    <legend>Date de réservation</legend>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.dateDebut_reservation) }}
+            {{ form_widget(form.dateDebut_reservation) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.datefin_reservation) }}
+            {{ form_widget(form.datefin_reservation) }}
+        </div>
+    </div>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.heureDebut_reservation) }}
+            {{ form_widget(form.heureDebut_reservation) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.heureFin_reservation) }}
+            {{ form_widget(form.heureFin_reservation) }}
+        </div>
+    </div>
+</fieldset>
+
+<fieldset>
+    <legend>Identification</legend>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.visiteur.nomComplet_visiteur) }}
+            {{ form_widget(form.visiteur.nomComplet_visiteur) }} 
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.visiteur.adresse_visiteur) }}
+            {{ form_widget(form.visiteur.adresse_visiteur) }}
+        </div>
+    </div>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.visiteur.email_visiteur) }}
+            {{ form_widget(form.visiteur.email_visiteur) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.visiteur.telephone_visiteur) }}
+            {{ form_widget(form.visiteur.telephone_visiteur) }}
+        </div>
+    </div>
+    <div class="row pb-2">
+        <div class="col-md-6"> 
+            {{ form_label(form.visiteur.secteurActivite_visiteur) }}
+            {{ form_widget(form.visiteur.secteurActivite_visiteur) }}
+        </div>
+    </div>
+</fieldset>
+    <div class="row pb-2">
+        <div class="row pb-2">
+            <div class="col-md-6"> 
+                {{ form_label(form.espace) }}
+                {{ form_widget(form.espace) }}
+            </div>
+        </div>
+        <div class="row pb-2">
+            <div class="col-md-6"> 
+                {{ form_label(form.statut_reservation) }}
+                {{ form_widget(form.statut_reservation) }}
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

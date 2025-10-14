@@ -1,0 +1,29 @@
+{{ form_start(form) }}
+
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.nom_formule) }}
+            {{ form_widget(form.nom_formule) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.prix_formule) }}
+            {{ form_widget(form.prix_formule) }}
+            
+        </div>
+    </div>
+    <div class="row pb-2">
+        <div class="col-md-6">
+            {{ form_label(form.temps_formule) }}
+            {{ form_widget(form.temps_formule) }}
+        </div>
+        <div class="col-md-6">
+            <div>
+                {{ form_label(form.description_formule) }}
+                {{ form_widget(form.description_formule) }}
+            </div>
+        </div>
+    </div>
+   
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

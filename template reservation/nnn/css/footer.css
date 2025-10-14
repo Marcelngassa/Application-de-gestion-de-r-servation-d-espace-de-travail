@@ -1,0 +1,45 @@
+/***** --Footer-section Style-- *****/
+
+footer {
+
+}
+
+.parallax-footer {
+    /* The image used */
+    background-image: url("../img/background-parallax/welcome-bg.jpg");
+    /* Set a specific height */
+    /* Create the parallax scrolling effect */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.social ul li {
+    margin: 0px 20px;
+}
+
+.social i.fab,
+ .social i.fas{
+  text-align : center;
+  height: 40px;
+  width: 40px;
+  border-radius: 100%;
+  font-size: 20px;
+  line-height: 35px;
+  border-style: solid;
+  background-color: #fff;
+  color: #0b9444;
+  transition: all 0.5s;
+}
+
+.social i.fab:hover,
+.social i.fas:hover {
+    background-color: #0b9444;
+    color: #ffffff;
+    border-color: #0b9444;
+}
+
+.copyright p {
+    font-size: 15px;
+}

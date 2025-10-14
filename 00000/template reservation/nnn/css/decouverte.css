@@ -1,0 +1,766 @@
+.decouverte-header {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.96)40%, rgba(255, 255, 255, 0)), url(../img/background/decouverte-bg.jpg) no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.intro-text a {
+    width: auto;
+    margin-top: 20px;
+}
+
+/***** --Other class-- *****/
+
+.clearfix:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: "";
+    clear: both;
+    height: 0;
+}
+
+.clearfix {
+    display: inline-block;
+}
+
+* html .clearfix {
+    height: 1%;
+}
+
+.clearfix {
+    display: block;
+}
+
+.space {
+    margin-top: 40px;
+}
+
+.space-line {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.middle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/****** Slide up animation *****/
+
+div.slide-up {
+
+    overflow: hidden;
+}
+
+div.slide-up h1 {
+    animation: 5s slide-up;
+    margin-top: 0%;
+}
+
+div.slide-up p {
+    animation: 10s slide-up;
+    margin-top: 0%;
+}
+
+@keyframes slide-up {
+    from {
+        margin-top: 100%;
+        height: 100%;
+    }
+
+    to {
+        margin-top: 0%;
+        height: 100%;
+    }
+}
+
+#mission-section {
+    background-color: #ececec;
+}
+
+#mission-section h3 {
+    color: #0b9444;
+    font-weight: bold;
+}
+
+/*carte-mission*/
+
+.carte-mission {
+    width: auto;
+    background-color: rgb(255, 255, 255);
+}
+
+.carte-mission i.fa {
+    font-size: 38px;
+    transition: all 0.5s;
+    color: #ffffff;
+    min-height: 0;
+    height: 100px;
+    width: 100px;
+    padding: 25px;
+    margin: 27px auto 27px;
+    border: 1px solid #ffffff;
+    border-radius: 100%;
+    box-shadow: rgba(0, 0, 0, .560784) 0 7px 20px -12px, rgba(0, 0, 0, .117647) 0 4px 25px 0, rgba(0, 0, 0, .2) 0 8px 10px -5px
+}
+
+.carte-mission .fa-link {
+    background-color: #4caf50;
+}
+
+.carte-mission .fa-rocket {
+    background-color: rgb(3, 169, 244);
+}
+
+.carte-mission .fa-cogs {
+    background-color: #fbc02d;
+}
+
+.carte-mission i.fa:hover {
+    color: #ffffff;
+    background-color: #000000;
+    border-color: #000000;
+    height: 104px;
+    width: 104px;
+    padding: 27px;
+}
+
+.cadre {
+    margin-bottom: 30px;
+    padding: 30px;
+    text-align: center;
+    min-height: 450px;
+    max-height: 450px;
+}
+
+.fa_cadre {
+    height: 200px;
+}
+
+.cadre p {
+    margin: 0px 0px 10px 0px;
+    font-size: 18px;
+}
+
+
+/***** --Why-section Style-- *****/
+
+#why-section {
+    color: #ffffff;
+}
+
+.parallax-why {
+    /* The image used */
+    background-image: linear-gradient( rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)), url(../img/background-parallax/why-bg.jpg);
+    /* Set a specific height */
+    /* Create the parallax scrolling effect */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.parallax-why i.fa {
+    font-size: 50px;
+    color: #0b9444;
+}
+
+.parallax-why h3 {
+    font-size: 2vw;
+}
+
+@-moz-keyframes bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        -moz-transform: translateY(0);
+        transform: translateY(0);
+    }
+    40% {
+        -moz-transform: translateY(-30px);
+        transform: translateY(-30px);
+    }
+    60% {
+        -moz-transform: translateY(-15px);
+        transform: translateY(-15px);
+    }
+}
+
+@-webkit-keyframes bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+    40% {
+        -webkit-transform: translateY(-30px);
+        transform: translateY(-30px);
+    }
+    60% {
+        -webkit-transform: translateY(-15px);
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        -moz-transform: translateY(0);
+        -ms-transform: translateY(0);
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+    40% {
+        -moz-transform: translateY(-30px);
+        -ms-transform: translateY(-30px);
+        -webkit-transform: translateY(-30px);
+        transform: translateY(-30px);
+    }
+    60% {
+        -moz-transform: translateY(-15px);
+        -ms-transform: translateY(-15px);
+        -webkit-transform: translateY(-15px);
+        transform: translateY(-15px);
+    }
+}
+
+.arrow {
+    position: relative;
+    bottom: 0;
+    left: 50%;
+    margin-left: -15px;
+    width: 20px;
+    height: 40px;
+    background-size: contain;
+}
+
+.arrow i.fa {
+    font-size: 40px;
+    color: rgba(255, 255, 255, 0.74);
+}
+
+.bounce {
+    -moz-animation: bounce 2s infinite;
+    -webkit-animation: bounce 2s infinite;
+    animation: bounce 2s infinite;
+}
+
+/***** --advertisement-section Style-- *****/
+
+#advertisement-section {
+    color: #ffffff;
+}
+
+.parallax-advertisement {
+    /* The image used */
+    background-image: linear-gradient( rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)), url(../img/background-parallax/adventisement-bg.jpg);
+    /* Set a specific height */
+    /* Create the parallax scrolling effect */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+/***** --Event-section Style-- *****/
+
+#event-section {
+    color: #ffffff;
+}
+
+@media only screen and (max-width: 768px) {
+    .carousel-inner h2 {
+        font-size: 16px;
+    }
+
+}
+
+.parallax-event {
+    /* The image used */
+    background-image: linear-gradient(rgba(255, 255, 255, 0)20%, rgba(0, 0, 0, 0.78)30%), url("../img/background-parallax/event-bg.jpg");
+    /* Set a specific height */
+    /* Create the parallax scrolling effect */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.carousel-inner .item img,
+.carousel-inner .item a img {
+    width: 70%;
+    margin: auto;
+}
+
+/***** --end-- *****/
+
+/***** --Article-section Style-- *****/
+
+#article-section {}
+
+/****************mes device********************/
+
+.device {
+    border-radius: 20px;
+    position: relative;
+    box-sizing: border-box;
+    background: #000000;
+    box-shadow: inset 0 4px 7px 1px #414141, inset 0 -5px 20px rgba(173, 186, 204, 0.25), 0 2px 6px rgba(0, 21, 64, 0.14), 0 10px 20px rgba(0, 21, 64, 0.05);
+}
+
+.device img {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.24);
+}
+
+.device::before,
+.device::after {
+    content: "";
+    display: block;
+    position: absolute;
+    background: #000000;
+    box-shadow: inset 0 4px 7px 1px #414141, inset 0 -5px 20px rgba(173, 186, 204, 0.25), 0 2px 6px rgba(0, 21, 64, 0.14), 0 10px 20px rgba(0, 21, 64, 0.05);
+}
+
+.phone {
+    padding: 12% 3%;
+}
+
+.phone.landscape {
+    padding: 1.75% 8%;
+}
+
+.tablet {
+    padding: 8% 2%;
+}
+
+.tablet.landscape {
+    padding: 1.12% 6%;
+}
+
+.laptop {
+    margin-left: 12%;
+    margin-right: 12%;
+    margin-bottom: 2.5%;
+    border-radius: 1vw;
+    padding: 1.35%;
+}
+
+.desktop {
+    margin-bottom: 11%;
+    border-radius: 1vw;
+    padding: 1%;
+}
+
+.desktop h2 {
+    margin: 0;
+    padding: 2 0 2 0;
+    color: #000000;
+    background-color: #ffffff;
+    font-size: 1vw;
+    height: 68px;
+}
+
+.desktop a {
+    color: #0b9444;
+
+}
+
+.desktop a:hover {
+    color: #000000;
+}
+
+
+.phone::after {
+    border-radius: 50%;
+    margin: 0 auto 2%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 10%;
+    height: 0;
+    padding-top: 10%;
+    box-shadow: inset 0 0 5px 1px rgba(0, 0, 0, 0.12);
+}
+
+.phone.landscape::after {
+    margin: auto 0;
+    left: calc(100% - 7%);
+    top: 0;
+    bottom: 0;
+    width: 6%;
+    padding-top: 6%;
+}
+
+.phone::before {
+    border-radius: 50px;
+    margin: 5.5% auto 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 20%;
+    height: 1%;
+    box-shadow: inset 0 0 3px 1px rgba(0, 0, 0, 0.12);
+}
+
+.phone.landscape::before {
+    margin: auto 0 auto 4.5%;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1%;
+    height: 20%;
+}
+
+.tablet::after {
+    border-radius: 50%;
+    margin: 0 auto 2%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 6%;
+    height: 0;
+    padding-top: 6%;
+    box-shadow: inset 0 0 5px 1px rgba(0, 0, 0, 0.12);
+}
+
+.tablet.landscape::after {
+    margin: auto 0;
+    left: calc(100% - 5.25%);
+    top: 0;
+    bottom: 0;
+    width: 4.5%;
+    padding-top: 4.5%;
+}
+
+.tablet::before {
+    border-radius: 50%;
+    margin: 3.5% auto 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 2.25%;
+    height: 0;
+    padding-top: 2.25%;
+    background: #eee;
+    box-shadow: inset 0 0 3px 1px rgba(0, 0, 0, 0.12);
+}
+
+.tablet.landscape::before {
+    margin: auto 0 auto 2.5%;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1.75%;
+    padding-top: 1.75%;
+}
+
+.laptop::after {
+    border-radius: 4px 4px 48px 48px;
+    left: -15%;
+    bottom: -4%;
+    width: 130%;
+    height: 7%;
+}
+
+.desktop::before {
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    bottom: -18%;
+    width: 20%;
+    height: 20%;
+    background: #000000;
+    z-index: -1;
+}
+
+.desktop::after {
+    border-radius: 4px 4px 24px 24px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    bottom: -19.5%;
+    width: 34%;
+    height: 2%;
+}
+
+.device-collection {
+    width: 100%;
+    position: relative;
+}
+
+.device-collection::after {
+    content: "";
+    display: block;
+    padding-top: 62.75%;
+}
+
+.device-collection .phone-container,
+.device-collection .laptop-container,
+.device-collection .tablet-container,
+.device-collection .desktop {
+    position: absolute;
+    bottom: 0;
+}
+
+.device-collection .phone,
+.device-collection .tablet {
+    margin: 0;
+}
+
+.device-collection .phone-container {
+    left: 0;
+    max-width: 15%;
+    z-index: 2;
+}
+
+.device-collection .laptop-container {
+    left: 0;
+    max-width: 40%;
+    z-index: 2;
+}
+
+.device-collection .tablet-container {
+    right: 0;
+    max-width: 30%;
+    z-index: 1;
+}
+
+.device-collection .desktop {
+    left: 0;
+    right: 0;
+    margin: 0 15% 10.10%;
+}
+
+@media (max-width: 800px) {
+    .device-collection .device {
+        border-radius: 1vw;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    .article-fleche {
+        z-index: 72;
+        position: absolute;
+        left: -78px;
+        width: 130%;
+        top: 80px;
+    }
+    .article-fleche img {
+        border: 1px solid rgba(0, 0, 0, 0);
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+    .article-fleche {
+        z-index: 72;
+        position: absolute;
+        left: -60px;
+        width: 150%;
+        top: 80px;
+    }
+    .article-fleche img {
+        border: 1px solid rgba(0, 0, 0, 0);
+    }
+
+    .desktop a {
+        font-size: 18px;
+    }
+
+}
+
+/***** --end-- *****/
+
+/***** --Privilege-section Style-- *****/
+
+#privilege-section {
+    background-color: #ffffff;
+}
+
+ul,
+ol {
+    font-size: 16px;
+}
+
+#privilege-section li {
+    padding: 10px;
+    line-height: 1.5;
+    font-weight: 800;
+}
+
+#privilege-section i.fa {
+    font-size: 38px;
+    transition: all 0.5s;
+    color: #ffffff;
+    height: 100px;
+    min-height: 0;
+    width: 100px;
+    border: 1px solid #ffffff;
+    padding: 33px;
+    border-radius: 100%;
+    /*margin: 27px auto 27px;*/
+    box-shadow: rgba(0, 0, 0, .560784) 0 7px 20px -12px, rgba(0, 0, 0, .117647) 0 4px 25px 0, rgba(0, 0, 0, .2) 0 8px 10px -5px
+}
+
+#privilege-section .fa-building {
+    background-color: rgb(3, 169, 244);
+}
+
+#privilege-section .fa-user-secret {
+    background-color: #4caf50;
+}
+
+#privilege-section .fa-users {
+    background-color: #9c27b0;
+}
+
+#privilege-section .fa-home {
+    background-color: #fd1f1f;
+}
+
+#privilege-section i.fa:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    height: 104px;
+    width: 104px;
+    padding: 36px;
+}
+
+.card-join {
+    background-color: rgba(236, 236, 236, 0.5);
+    -webkit-box-shadow: 0px 0px 3px 0px #999 inset;
+    -moz-box-shadow: 0px 0px 3px 0px #999 inset;
+    box-shadow: 0px 0px 3px 0px #999 inset;
+    padding: 20px;
+}
+
+.card-video {
+    position: relative;
+    background-color: #fff;
+    font-style: italic;
+    padding: 20px;
+    box-shadow: 0px 2px 5px #999;
+    z-index: 2;
+}
+
+@media only screen and (min-width: 768px) {
+    .carte-privilege {
+        position: absolute;
+        width: 450px;
+        min-height: 270px;
+        top: -100px;
+        /*border: 3px solid green;*/
+    }
+
+    .carte-header {
+        position: relative;
+        height: 270px;
+        background-color: #ffffff;
+        box-shadow: 1px 0px 1px 0px #999 inset;
+        -webkit-box-shadow: 1px 0px 1px 0px #999 inset;
+    }
+
+    .carte-body {
+        background-color: #ffffff;
+        position: relative;
+        left: 90%;
+        top: -185px;
+        width: 150%;
+        padding-top: 30px;
+        min-height: 400px;
+        max-height: 400px;
+        padding-left: 20%;
+        box-shadow: 0px 0px 3px 0px #999 inset;
+        -webkit-box-shadow: 0px 0px 3px 0px #999 inset;
+    }
+
+    .card-video {
+        width: 450px;
+    }
+
+    .card-join {
+        width: 500px;
+        padding-left: 70px;
+        padding-bottom: 20px;
+        margin-left: -192px;
+        margin-top: -60px;
+    }
+
+    .carte-fleche {
+        z-index: 72;
+        position: absolute;
+        left: 16px;
+        width: 80%;
+        top: 180px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    #privilege-section {
+        margin-top: 60px;
+    }
+
+    ul,
+    ol {
+        font-size: 14px;
+    }
+
+    .carte-privilege {
+        position: absolute;
+        width: 90vw;
+        height: auto;
+        top: -100px;
+        /* border: 3px solid green;*/
+    }
+
+    .carte-header {
+        position: relative;
+        height: 275px;
+        background-color: #ffffff;
+        /* border: 3px solid #300BFF;*/
+    }
+    .carte-body {
+        position: relative;
+        background-color: #ffffff;
+        min-height: 450px;
+        max-height: 450px;
+        /*border: 3px solid red;*/
+    }
+
+    .card-join h2 {
+        font-size: 40px
+    }
+
+    .carte-fleche {
+        position: absolute;
+        bottom: 42%;
+        width: 90vw;
+        z-index: 10;
+    }
+
+    .card-video {
+        margin-top: 90%;
+    }
+
+    .card-join {
+        margin-bottom: 10px; 
+    }
+}
+
+/***** --end-- *****/
